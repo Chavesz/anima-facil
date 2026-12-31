@@ -90,12 +90,20 @@
   /* ================= ETAPA 1 — HISTÓRIA ================= */
   function atualizarContador() {
     var linhas = AF.parseLinhas(elHistoria.value);
+    var cenas = AF.dividirEmCenas(elHistoria.value);
     var dur = 0;
-    for (var i = 0; i < linhas.length; i++) {
-      var n = AF.palavrasDaLinha(linhas[i]).length;
+    for (var i = 0; i < cenas.length; i++) {
+      var n = AF.palavrasDaLinha(cenas[i]).length;
       dur += AF.clamp(n * 0.42 + 0.9, 1.8, 5.5);
     }
-    elContador.textContent = linhas.length + (linhas.length === 1 ? " frase" : " frases") + (linhas.length ? " · ~" + fmt(dur) + " sem voz" : "");
+    var texto = "";
+    if (linhas.length) {
+      texto = cenas.length > linhas.length
+        ? linhas.length + (linhas.length === 1 ? " frase" : " frases") + " → " + cenas.length + " cenas"
+        : linhas.length + (linhas.length === 1 ? " cena" : " cenas");
+      texto += " · ~" + fmt(dur) + " sem voz";
+    }
+    elContador.textContent = texto;
     btnIr2.disabled = linhas.length === 0;
     try { localStorage.setItem("af.rascunho", elHistoria.value); } catch (e) {}
   }
@@ -108,7 +116,8 @@
   btnIr2.addEventListener("click", function () {
     var linhas = AF.parseLinhas(elHistoria.value);
     if (!linhas.length) { mostrarErro(erro1, "Escreva pelo menos uma frase para continuar."); return; }
-    if (linhas.length > 40) { mostrarErro(erro1, "O limite é de 40 frases (40 cenas). Divida a história em duas partes."); return; }
+    var cenas = AF.dividirEmCenas(elHistoria.value);
+    if (cenas.length > 90) { mostrarErro(erro1, "A história ficou longa demais (mais de 90 cenas). Divida em duas partes e monte um vídeo para cada uma."); return; }
     estado.texto = linhas.join("\n");
     estado.linhas = linhas;
     esconderErro(erro1);
@@ -438,7 +447,7 @@
       personagem: personagem,
       envelope: envelope,
       progresso: true,
-      legendaY: 0.82,
+      legendaY: 0.84,
       largura: 1080, altura: 1920
     });
   }

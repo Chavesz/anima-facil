@@ -55,12 +55,17 @@ Não precisa instalar nada. Duas formas:
 ## O que o Montador faz
 
 - **Divide a história em cenas** pela pausa da voz: mede o volume do áudio (a cada 20 ms),
-  acha os silêncios e encaixa cada linha da história na pausa mais próxima. Se você demorar
-  mais numa frase, ele distribui o tempo proporcionalmente ao tamanho do texto.
-- **Legenda palavra por palavra** em amarelo, com contorno, quebrando linhas automaticamente
-  (tempos proporcionais ao peso de cada palavra dentro da fala da cena).
-- **Personagem balançando com a voz** (envelope do áudio), câmera com zoom/passeio alternado
-  por cena, transição de entrada e barra de progresso.
+  acha os silêncios e encaixa cada cena na pausa mais próxima. Se você demorar mais numa
+  frase, ele distribui o tempo proporcionalmente ao tamanho do texto.
+- **Frases longas viram cenas curtas automaticamente:** se você colar um parágrafo inteiro
+  numa linha, o texto é cortado em fim de frase, vírgula ou a cada ~4–10 palavras (o número
+  se adapta à velocidade da fala para nenhuma cena passar de ~4–5 s). Assim a legenda nunca
+  cobre a tela nem o personagem.
+- **Legenda palavra por palavra** em amarelo, com contorno, quebrando linhas automaticamente.
+  O tamanho da fonte se ajusta sozinho para caber em no máximo 2 linhas na parte de baixo.
+- **Personagem animado:** balança com a voz (envelope do áudio), respira, dá um pulinho ao
+  entrar em cada cena; câmera com zoom/passeio alternado, transição de entrada e barra de
+  progresso.
 - **Recorte de fundo branco ou verde** por flood fill a partir das bordas + suavização de borda
   (o fundo é detectado pela mediana dos 4 cantos).
 - **Voz:** gravação pelo microfone (`MediaRecorder`), upload de arquivo (MP3, WAV, M4A, OGG) ou

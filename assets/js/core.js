@@ -9,6 +9,11 @@
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function lerp(a, b, t) { return a + (b - a) * t; }
   function easeOutCubic(t) { t = clamp(t, 0, 1); return 1 - Math.pow(1 - t, 3); }
+  function easeOutBack(t) {
+    t = clamp(t, 0, 1);
+    var c1 = 1.70158, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  }
   function soma(arr) { var s = 0; for (var i = 0; i < arr.length; i++) s += arr[i]; return s; }
 
   /* ================= TEXTO ================= */
@@ -17,7 +22,7 @@
       .split(/\r?\n/)
       .map(function (s) { return s.replace(/\s+/g, " ").trim(); })
       .filter(Boolean)
-      .slice(0, 40);
+      .slice(0, 120);
   }
   function palavrasDaLinha(linha) {
     return String(linha || "").split(/\s+/).filter(Boolean);
@@ -44,6 +49,53 @@
       saida.push({ texto: toks[i], inicio: a, fim: b });
     }
     return saida;
+  }
+
+  /* Quebra uma linha longa (parágrafo) em pedaços curtos de legenda/cena.
+     Corta primeiro no fim de frase, depois em vírgulas/travessões e, se precisar, no limite de palavras. */
+  function dividirLinha(linha, max) {
+    var palavras = palavrasDaLinha(linha);
+    if (palavras.length <= max) return [linha];
+    var saida = [], atual = [];
+    for (var i = 0; i < palavras.length; i++) {
+      var p = palavras[i];
+      atual.push(p);
+      var prox = palavras[i + 1];
+      var terminaFrase = /[.!?…]["')\]]?$/.test(p);
+      var terminaPausa = /[,;:—–-]["')\]]?$/.test(p);
+      var n = atual.length;
+      var cortar = false;
+      if (!prox) cortar = true;
+      else if (terminaFrase) cortar = true;
+      else if (terminaPausa && n >= Math.max(3, Math.ceil(max * 0.5))) cortar = true;
+      else if (n >= max) cortar = true;
+      if (cortar) { saida.push(atual.join(" ")); atual = []; }
+    }
+    if (atual.length) saida.push(atual.join(" "));
+    // evita deixar uma única palavra órfã no fim: junta com o pedaço anterior se couber
+    if (saida.length > 1) {
+      var resto = saida[saida.length - 1].split(" ");
+      var anterior = saida[saida.length - 2].split(" ");
+      if (resto.length === 1 && anterior.length < max) {
+        saida[saida.length - 2] = saida[saida.length - 2] + " " + saida[saida.length - 1];
+        saida.pop();
+      }
+    }
+    return saida;
+  }
+
+  // Devolve a lista de cenas (cada uma com poucas palavras) a partir do texto digitado.
+  // Cada linha digitada pode virar várias cenas se for longa.
+  function dividirEmCenas(texto, maxPalavras) {
+    var max = clamp(Math.round(maxPalavras || 8), 3, 10);
+    var linhas = parseLinhas(texto);
+    var cenas = [];
+    for (var i = 0; i < linhas.length; i++) {
+      var pedacos = dividirLinha(linhas[i], max);
+      for (var j = 0; j < pedacos.length; j++) cenas.push(pedacos[j]);
+      if (cenas.length >= 90) break;
+    }
+    return cenas.slice(0, 90);
   }
 
   /* ================= VOZ ================= */
@@ -93,7 +145,8 @@
     // limiar adaptativo (ignora ruído de fundo baixo)
     var ordenado = Array.prototype.slice.call(rms).sort(function (a, b) { return a - b; });
     var p25 = ordenado[Math.floor(n * 0.25)] || 0;
-    var limiar = Math.max(pico * 0.09, p25 * 2.2, 0.0035);
+    // O teto em pico*0.32 evita que uma fala corrida (sem silêncio nenhum) seja tratada como "muda".
+    var limiar = Math.max(pico * 0.08, Math.min(p25 * 2.0, pico * 0.32), 0.0035);
     var ativo = new Uint8Array(n);
     for (i = 0; i < n; i++) ativo[i] = rms[i] > limiar ? 1 : 0;
     fecharBuracos(ativo, 8);   // fecha pausas de até 0,16 s
@@ -131,7 +184,20 @@
 
   /* ================= PLANEJAMENTO DAS CENAS ================= */
   function planejarCenas(texto, analise) {
-    var linhas = parseLinhas(texto);
+    // Quantas palavras cabem em cada cena? Depende da velocidade da fala:
+    // fala rápida -> até 10 palavras por cena; fala lenta -> menos palavras (cena nunca fica longa demais).
+    var maxPalavras = 8;
+    var segsBase = (analise && analise.segmentos) ? analise.segmentos : [];
+    if (segsBase.length) {
+      var durFalaBase = Math.max(0.2, segsBase[segsBase.length - 1].fim - segsBase[0].inicio);
+      var totalPalavras = 0, baseLinhas = parseLinhas(texto);
+      for (var q = 0; q < baseLinhas.length; q++) totalPalavras += palavrasDaLinha(baseLinhas[q]).length;
+      if (totalPalavras > 0) {
+        var segPorPalavra = durFalaBase / totalPalavras;
+        maxPalavras = clamp(Math.floor(4.4 / Math.max(segPorPalavra, 0.18)), 3, 10);
+      }
+    }
+    var linhas = dividirEmCenas(texto, maxPalavras);
     var n = linhas.length;
     if (!n) return { duracao: 0, cenas: [], semVoz: true };
 
@@ -187,8 +253,10 @@
       }
     }
 
-    // Limites ideais proporcionais ao texto; encaixa cada limite na pausa mais próxima.
-    var tolerancia = Math.max(0.55, 0.1 * (falaFim - falaIni));
+    // Limites ideais proporcionais ao texto; encaixa cada limite na pausa mais próxima
+    // (tolerância curta para nenhuma cena ficar longa demais quando a fala é corrida).
+    var mediaCena = (falaFim - falaIni) / Math.max(1, n);
+    var tolerancia = clamp(0.3 * mediaCena, 0.25, 0.9);
     var limites = [], acc = 0, anterior = falaIni;
     for (i = 0; i < n - 1; i++) {
       acc += pesos[i];
@@ -385,18 +453,34 @@
     cena._layout = { chave: chave, linhas: linhas };
     return cena._layout;
   }
+  // Escolhe o maior tamanho de fonte em que a legenda cabe em até 2 linhas.
+  // Se nem no menor tamanho couber em 2, usa o menor tamanho (no máximo 3 linhas, porque a cena é curta).
+  function escolherLayoutLegenda(ctx, cena, maxW, H_) {
+    if (cena._tamLegenda) return layoutLegenda(ctx, cena, cena._tamLegenda, maxW);
+    var base = Math.round(H_ * 0.042);
+    var minimo = Math.round(H_ * 0.029);
+    var escolhido = minimo, layout = null;
+    for (var t = base; t >= minimo; t = Math.round(t * 0.93)) {
+      layout = layoutLegenda(ctx, cena, t, maxW);
+      escolhido = t;
+      if (layout.linhas.length <= 2) break;
+    }
+    cena._tamLegenda = escolhido;
+    return layout;
+  }
+
   function desenharLegenda(ctx, cena, t, plano, W_, H_) {
     if (!cena.palavras || !cena.palavras.length) return;
-    var tamanho = Math.round(H_ * 0.043);
     var maxW = W_ * 0.86;
     ctx.save();
-    ctx.font = fonteLegenda(tamanho);
-    var layout = layoutLegenda(ctx, cena, tamanho, maxW);
-    var alturaLinha = tamanho * 1.28;
+    var layout = escolherLayoutLegenda(ctx, cena, maxW, H_);
+    var tamanho = cena._tamLegenda || Math.round(H_ * 0.042);
+    var alturaLinha = tamanho * 1.26;
     var blocoAltura = layout.linhas.length * alturaLinha;
-    var centroY = H_ * (plano.legendaY || 0.82);
+    var centroY = H_ * (plano.legendaY || 0.84);
     var baseY = centroY - blocoAltura / 2 + tamanho * 0.82;
     var ultimaCena = plano.cenas[plano.cenas.length - 1];
+    var traco = Math.max(6, Math.round(tamanho * 0.18));
     layout.linhas.forEach(function (linha, li) {
       var x0 = (W_ - linha.largura) / 2;
       var y = baseY + li * alturaLinha;
@@ -415,7 +499,7 @@
         ctx.textBaseline = "alphabetic";
         ctx.lineJoin = "round"; ctx.lineCap = "round";
         ctx.strokeStyle = "#0b0e22";
-        ctx.lineWidth = Math.round(tamanho * 0.18);
+        ctx.lineWidth = traco;
         ctx.strokeText(p.texto, x, y);
         ctx.fillStyle = ativo ? "#ffd23f" : "#ffffff";
         ctx.fillText(p.texto, x, y);
@@ -423,6 +507,14 @@
       });
     });
     ctx.restore();
+  }
+
+  // Mede como a legenda de uma cena vai ficar (usado em testes e diagnóstico).
+  function medirLegenda(cena, largura, altura) {
+    var c = document.createElement("canvas");
+    var ctx = c.getContext("2d");
+    var l = escolherLayoutLegenda(ctx, cena, (largura || W) * 0.86, altura || H);
+    return { linhas: l.linhas.length, tamanho: cena._tamLegenda || 0 };
   }
 
   function desenharQuadro(ctx, t, plano) {
@@ -444,11 +536,11 @@
     var dx = (1 - trans) * dir * W_ * 0.22;
     var escalaEntrada = 1 + (1 - trans) * 0.08;
 
-    // câmera: zoom e passeio alternados por cena
+    // câmera: zoom e passeio alternados por cena, com uma "respirada" lenta
     var u = clamp((t - cena.inicio) / Math.max(0.001, cena.fim - cena.inicio), 0, 1);
-    var zoom = 1.1 + 0.055 * (cena.indice % 2 === 0 ? u : 1 - u);
-    var panX = dir * (u - 0.5) * 56;
-    var panY = (cena.indice % 2 === 0 ? -1 : 1) * (u - 0.5) * 24;
+    var zoom = 1.12 + 0.085 * (cena.indice % 2 === 0 ? u : 1 - u) + Math.sin(t * 0.9) * 0.007;
+    var panX = dir * (u - 0.5) * 64;
+    var panY = (cena.indice % 2 === 0 ? -1 : 1) * (u - 0.5) * 28;
 
     // fundo (câmera)
     ctx.save();
@@ -458,28 +550,33 @@
     if (plano.fundo) desenharCover(ctx, plano.fundo.fonte, plano.fundo.w, plano.fundo.h, -14, -14, W_ + 28, H_ + 28);
     ctx.restore();
 
-    // personagem balançando com a voz
+    // personagem: respira, balança com a voz e dá um pulinho ao entrar em cada cena
     if (plano.personagem) {
       var env = plano.envelope ? plano.envelope(t) : 0;
       var fw = plano.personagem.w, fh = plano.personagem.h;
       var altura = H_ * 0.43;
       var largura = altura * fw / fh;
       if (largura > W_ * 0.86) { largura = W_ * 0.86; altura = largura * fh / fw; }
-      var baseY = H_ * 0.755;
-      var quique = env * 34 + Math.abs(Math.sin(t * 2.1)) * 7;
-      var gingado = Math.sin(t * 1.9) * 8;
-      var inclina = Math.sin(t * 2.3) * 0.012 + env * Math.sin(t * 7.2) * 0.016;
-      var pulso = 1 + env * 0.02;
+      var baseY = H_ * 0.735;
+      var tempoCena = Math.max(0, t - cena.inicio);
+      var entradaY = cena.indice === 0 ? 0 : (1 - easeOutCubic(tempoCena / 0.36)) * 46;
+      var escalaEntrada = cena.indice === 0 ? 1 : 0.86 + 0.14 * easeOutBack(tempoCena / 0.42);
+      var quique = env * 46 + Math.abs(Math.sin(t * 2.4)) * (env > 0.08 ? 8 : 4);
+      var gingado = Math.sin(t * 1.8) * 9;
+      var respiro = Math.sin(t * 3.1) * 0.013;
+      var inclina = Math.sin(t * 2.2) * 0.014 + env * Math.sin(t * 8.6) * 0.03;
+      var pulso = 1 + env * 0.035;
+      var cx = W_ / 2 + dx * 0.6 + gingado;
       ctx.save();
-      ctx.fillStyle = "rgba(8,10,26,.22)";
+      ctx.fillStyle = "rgba(8,10,26,.24)";
       ctx.beginPath();
-      ctx.ellipse(W_ / 2 + dx * 0.6 + gingado, baseY + 14, largura * 0.34, 26, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx, baseY + 14, largura * 0.34 * (1 - env * 0.16), 26 - env * 5, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
       ctx.save();
-      ctx.translate(W_ / 2 + dx * 0.6 + gingado, baseY - quique);
+      ctx.translate(cx, baseY - quique - entradaY);
       ctx.rotate(inclina);
-      ctx.scale(pulso, pulso);
+      ctx.scale(pulso * escalaEntrada, pulso * escalaEntrada * (1 + respiro));
       ctx.drawImage(plano.personagem.fonte, -largura / 2, -altura, largura, altura);
       ctx.restore();
     }
@@ -512,7 +609,7 @@
       personagem: opcoes.personagem || null,
       envelope: opcoes.envelope || null,
       progresso: opcoes.progresso !== false,
-      legendaY: opcoes.legendaY || 0.82,
+      legendaY: opcoes.legendaY || 0.84,
       largura: opcoes.largura || W,
       altura: opcoes.altura || H
     };
@@ -539,6 +636,7 @@
     clamp: clamp,
     parseLinhas: parseLinhas,
     palavrasDaLinha: palavrasDaLinha,
+    dividirEmCenas: dividirEmCenas,
     analisarAudio: analisarAudio,
     criarEnvelope: criarEnvelope,
     planejarCenas: planejarCenas,
@@ -549,6 +647,7 @@
     prepararImagemFundo: prepararImagemFundo,
     prepararPersonagemImagem: prepararPersonagemImagem,
     criarPlano: criarPlano,
+    medirLegenda: medirLegenda,
     desenharQuadro: desenharQuadro,
     escolherMime: escolherMime
   };
