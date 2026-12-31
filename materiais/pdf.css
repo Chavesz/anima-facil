@@ -1,0 +1,107 @@
+/* Anima Fácil — folha de estilo dos materiais em PDF (A4, gerado pelo Chrome) */
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: #12162b;
+  font-size: 10.5pt;
+  line-height: 1.55;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.pagina {
+  width: 210mm;
+  height: 297mm;
+  padding: 16mm 17mm 12mm;
+  background: #f7f6f2;
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+}
+.pagina:last-child { page-break-after: auto; break-after: auto; }
+@media screen {
+  body { background: #d9d5ca; padding: 14px 0; }
+  .pagina { margin: 0 auto 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, .18); }
+}
+
+/* ---------- capa ---------- */
+.capa { background: radial-gradient(120mm 90mm at 85% 8%, rgba(217, 173, 92, .3), transparent 70%), #12162b; color: #f7f6f2; padding: 20mm 18mm 16mm; }
+.capa .marca { display: flex; align-items: center; gap: 10px; font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 15pt; color: #f7f6f2; }
+.capa .marca svg { display: block; }
+.capa .selo { font-size: 8pt; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #d9ad5c; margin: auto 0 0; }
+.capa h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 44pt; line-height: 1.02; letter-spacing: -.02em; margin: 8px 0 14px; max-width: 150mm; }
+.capa h1 em { font-style: normal; color: #d9ad5c; }
+.capa .sub { font-size: 12.5pt; line-height: 1.6; color: #c7ccdd; max-width: 125mm; margin: 0; }
+.capa .pe { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; font-size: 8.5pt; color: #aab0c4; border-top: 1px solid rgba(247, 246, 242, .18); padding-top: 10px; }
+.capa .pe b { color: #f3d99b; }
+
+/* ---------- cabeçalho e rodapé das páginas ---------- */
+.topo { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.topo .olho { font-size: 8pt; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #9a6f22; margin: 0; }
+.topo .numero { font-family: Georgia, "Times New Roman", serif; font-size: 10pt; color: #8a8f9e; }
+.pg-titulo { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 25pt; line-height: 1.06; letter-spacing: -.02em; margin: 0 0 8px; }
+.pg-sub { color: #4a5068; font-size: 10.5pt; margin: 0 0 12px; max-width: 160mm; }
+.rodape-pg { margin-top: auto; padding-top: 8px; border-top: 1px solid rgba(18, 22, 43, .16); display: flex; justify-content: space-between; align-items: center; font-size: 7.8pt; color: #7d8394; letter-spacing: .02em; }
+.rodape-pg b { color: #12162b; letter-spacing: .08em; text-transform: uppercase; font-size: 7.2pt; }
+
+/* ---------- blocos ---------- */
+h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 15pt; line-height: 1.15; letter-spacing: -.01em; margin: 12px 0 6px; }
+h3 { font-size: 10.8pt; font-weight: 800; margin: 10px 0 4px; }
+p { margin: 0 0 7px; }
+ul, ol { margin: 0 0 8px; padding-left: 17px; }
+li { margin-bottom: 3px; }
+strong { font-weight: 800; }
+.caixa { background: #ffffff; border: 1px solid rgba(18, 22, 43, .13); border-radius: 12px; padding: 11px 14px; margin: 8px 0; }
+.caixa-ouro { background: rgba(217, 173, 92, .18); border-color: rgba(200, 149, 61, .6); }
+.caixa-escura { background: #12162b; color: #f7f6f2; border-color: #12162b; }
+.caixa-escura b { color: #f3d99b; }
+.caixa-escura code { background: rgba(247, 246, 242, .12); color: #f3d99b; }
+.caixa h3:first-child, .caixa p:first-child { margin-top: 0; }
+.caixa p:last-child, .caixa ul:last-child, .caixa ol:last-child { margin-bottom: 0; }
+.grade2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grade3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+.grade4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+.mini-cartao { background: #ffffff; border: 1px solid rgba(18, 22, 43, .13); border-radius: 12px; padding: 10px 12px; }
+.mini-cartao b { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 12pt; margin-bottom: 3px; }
+.mini-cartao span { display: block; font-size: 9.2pt; color: #4a5068; line-height: 1.5; }
+.mini-num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #12162b; color: #d9ad5c; font-weight: 800; font-size: 9pt; margin-right: 5px; }
+.batida { border-left: 4px solid #d9ad5c; padding: 1px 0 1px 11px; margin: 9px 0; }
+.batida b { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 13pt; line-height: 1.15; }
+.batida span { display: block; font-size: 9.6pt; color: #333a55; line-height: 1.5; }
+.tabela { width: 100%; border-collapse: collapse; font-size: 9.3pt; line-height: 1.45; margin: 6px 0 8px; }
+.tabela th { background: #12162b; color: #f7f6f2; text-align: left; padding: 6px 8px; font-weight: 700; font-size: 8.6pt; letter-spacing: .02em; }
+.tabela td { padding: 5.5px 8px; border-bottom: 1px solid rgba(18, 22, 43, .12); vertical-align: top; background: rgba(255, 255, 255, .55); }
+.tabela tr:nth-child(even) td { background: rgba(255, 255, 255, .9); }
+.tabela td:first-child { font-weight: 700; }
+.checklist { list-style: none; padding: 0; margin: 6px 0 8px; }
+.checklist li { position: relative; padding-left: 24px; margin-bottom: 7px; line-height: 1.5; }
+.checklist li::before { content: ""; position: absolute; left: 0; top: 1px; width: 14px; height: 14px; border: 2px solid #12162b; border-radius: 4px; background: #ffffff; }
+.prompt { font-family: Consolas, "Cascadia Code", monospace; font-size: 8.8pt; line-height: 1.55; white-space: pre-wrap; background: rgba(18, 22, 43, .06); border-left: 3px solid #12162b; padding: 8px 10px; border-radius: 0 8px 8px 0; margin: 5px 0; }
+.prompt-escuro { background: rgba(247, 246, 242, .1); border-left-color: #d9ad5c; color: #f7f6f2; }
+.selo-pg { display: inline-block; background: #12162b; color: #d9ad5c; font-size: 7.6pt; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 3px 9px; border-radius: 99px; }
+.sumario { list-style: none; padding: 0; margin: 8px 0 0; }
+.sumario li { display: flex; align-items: baseline; gap: 8px; padding: 7px 0; border-bottom: 1px dashed rgba(18, 22, 43, .2); font-size: 10.5pt; }
+.sumario li b { font-family: Georgia, "Times New Roman", serif; font-size: 11.5pt; min-width: 22px; color: #9a6f22; }
+.sumario li span { font-weight: 700; }
+.sumario li i { margin-left: auto; font-style: normal; color: #7d8394; font-size: 9pt; }
+.destaque-frase { font-family: Georgia, "Times New Roman", serif; font-size: 16pt; line-height: 1.25; letter-spacing: -.01em; color: #12162b; margin: 10px 0; padding: 12px 14px; border-left: 4px solid #d9ad5c; background: rgba(217, 173, 92, .14); border-radius: 0 12px 12px 0; }
+
+/* ---------- kit: roteiros, ideias, legendas ---------- */
+.roteiro { background: #ffffff; border: 1px solid rgba(18, 22, 43, .13); border-radius: 11px; padding: 8px 12px 9px; margin-bottom: 8px; break-inside: avoid; }
+.roteiro-cab { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-bottom: 4px; }
+.roteiro-cab h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 13.5pt; font-weight: 700; letter-spacing: -.01em; }
+.roteiro-cab .capa-txt { font-size: 7.2pt; letter-spacing: .08em; text-transform: uppercase; background: #12162b; color: #d9ad5c; padding: 2px 8px; border-radius: 99px; font-weight: 800; }
+.roteiro ol { margin: 0; padding-left: 17px; font-size: 9.7pt; line-height: 1.5; }
+.roteiro ol li { margin-bottom: 1px; }
+.ideia-lista { columns: 2; column-gap: 18px; margin: 4px 0 0; padding-left: 18px; font-size: 9.1pt; line-height: 1.42; }
+.ideia-lista li { margin-bottom: 5px; break-inside: avoid; padding-left: 2px; }
+.legenda-lista { columns: 2; column-gap: 18px; margin: 4px 0 0; padding-left: 0; list-style: none; font-size: 8.7pt; line-height: 1.38; }
+.legenda-lista li { margin-bottom: 6px; break-inside: avoid; padding-bottom: 5px; border-bottom: 1px dashed rgba(18, 22, 43, .16); }
+.legenda-lista b { display: block; font-size: 9.2pt; }
+.legenda-lista span { color: #4a5068; }
+.legenda-lista i { font-style: normal; color: #9a6f22; font-weight: 700; font-size: 7.9pt; }

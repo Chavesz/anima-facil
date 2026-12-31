@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Montador de Historinha | Anima Fácil</title>
+  <meta name="description" content="Escreva a história, coloque a voz e escolha os desenhos. O Montador faz o resto e entrega um vídeo vertical pronto.">
+  <meta name="theme-color" content="#12162b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312162b'/%3E%3Cpath d='M32 10l5.2 14.8L52 32l-14.8 5.2L32 54l-5.2-16.8L12 32l14.8-7.2z' fill='%23d9ad5c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="app-corpo">
+  <header class="app-topo">
+    <a class="marca" href="area.html" aria-label="Anima Fácil — minha área">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1b2140" stroke="#d9ad5c" stroke-opacity=".45"/><path d="M32 10l5.2 14.8L52 32l-14.8 5.2L32 54l-5.2-16.8L12 32l14.8-7.2z" fill="#d9ad5c"/></svg>
+      <span>Anima Fácil</span>
+    </a>
+    <div class="app-topo-dir">
+      <span class="usuario" id="usuario"></span>
+      <a class="link-suave" href="area.html">Minha área</a>
+      <button class="link-suave" id="btnSair" type="button">Sair</button>
+    </div>
+  </header>
+
+  <ol class="passos" id="passos" aria-label="Etapas do Montador">
+    <li data-passo="1" class="ativo"><b>1</b><span>História</span></li>
+    <li data-passo="2"><b>2</b><span>Voz</span></li>
+    <li data-passo="3"><b>3</b><span>Personagens</span></li>
+    <li data-passo="4"><b>4</b><span>Gravar</span></li>
+  </ol>
+
+  <main class="app-caixa">
+
+    <!-- ========== ETAPA 1 ========== -->
+    <section class="etapa ativa" data-etapa="1" aria-labelledby="titulo1">
+      <p class="olho">Etapa 1 de 4</p>
+      <h1 id="titulo1">Escreva a sua história</h1>
+      <p class="apoio">Uma frase por linha. Cada linha vira uma cena — e o Montador troca de cena nas pausas da sua voz.</p>
+
+      <label class="campo-rotulo" for="historia">História (uma frase por linha)</label>
+      <textarea id="historia" class="area-texto" rows="11" spellcheck="false" autocapitalize="sentences" placeholder="Exemplo:&#10;Era uma vez um padeiro...&#10;Ele inventou um pão mágico."></textarea>
+      <div class="linha-entre">
+        <span id="contador" class="contador">0 frases</span>
+        <button class="botao mini fantasma" id="btnExemplo" type="button">Usar história de exemplo</button>
+      </div>
+      <p class="erro" id="erro1" hidden></p>
+
+      <div class="passo-acoes direita">
+        <button class="botao" id="btnIr2" type="button">Escolher a voz →</button>
+      </div>
+    </section>
+
+    <!-- ========== ETAPA 2 ========== -->
+    <section class="etapa" data-etapa="2" aria-labelledby="titulo2" hidden>
+      <p class="olho">Etapa 2 de 4</p>
+      <h1 id="titulo2">Coloque a voz</h1>
+      <p class="apoio">Grave agora pelo microfone, envie um áudio que você já tem, ou siga sem voz só para ver a montagem.</p>
+
+      <div class="voz-grade">
+        <article class="voz-cartao">
+          <div class="voz-icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5M8 22h8"/></svg>
+          </div>
+          <h2>Gravar agora</h2>
+          <p>Leia a sua história em voz alta. Dá para regravar quantas vezes quiser.</p>
+          <button class="botao" id="btnGravar" type="button">Começar a gravar</button>
+          <p class="gravando" id="estadoGrav" hidden><span class="ponto" aria-hidden="true"></span> Gravando… <b id="tempoGrav">0:00</b></p>
+        </article>
+
+        <article class="voz-cartao">
+          <div class="voz-icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+          </div>
+          <h2>Enviar um áudio</h2>
+          <p>MP3, WAV, M4A ou OGG. Até 5 minutos, gravado no celular ou gerado com IA.</p>
+          <input type="file" id="arquivoAudio" accept="audio/*" class="oculto-visual">
+          <label for="arquivoAudio" class="botao fantasma">Escolher arquivo</label>
+        </article>
+
+        <article class="voz-cartao">
+          <div class="voz-icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>
+          </div>
+          <h2>Seguir sem voz</h2>
+          <p>Só para ver as cenas e a legenda funcionando. O vídeo sai sem áudio.</p>
+          <button class="botao fantasma" id="btnSemVoz" type="button">Montar sem voz</button>
+        </article>
+      </div>
+
+      <div class="voz-atual" id="vozAtual" hidden>
+        <div class="voz-atual-texto">
+          <b id="vozTitulo">Voz pronta</b>
+          <span id="vozDetalhe"></span>
+        </div>
+        <audio id="vozPlayer" controls preload="auto"></audio>
+        <button class="botao mini fantasma" id="btnRemoverVoz" type="button">Remover</button>
+      </div>
+      <p class="erro" id="erro2" hidden></p>
+
+      <div class="passo-acoes">
+        <button class="botao fantasma" data-voltar="1" type="button">← Voltar</button>
+        <button class="botao" id="btnIr3" type="button" disabled>Escolher personagem →</button>
+      </div>
+    </section>
+
+    <!-- ========== ETAPA 3 ========== -->
+    <section class="etapa" data-etapa="3" aria-labelledby="titulo3" hidden>
+      <p class="olho">Etapa 3 de 4</p>
+      <h1 id="titulo3">Quem aparece e onde?</h1>
+      <p class="apoio">Escolha um dos nossos personagens e cenários, ou mande os seus desenhos. Fundo branco ou verde é recortado sozinho.</p>
+
+      <h2 class="subtitulo">Personagem</h2>
+      <div class="grade-personagens" id="gradePersonagens" role="radiogroup" aria-label="Personagem"></div>
+      <div class="upload-caixa">
+        <label class="botao mini fantasma" for="arquivoPersonagem">Enviar meu personagem</label>
+        <input type="file" id="arquivoPersonagem" accept="image/*" class="oculto-visual">
+        <label class="check"><input type="checkbox" id="removerFundo" checked> Recortar fundo branco/verde automaticamente</label>
+        <div class="custom-previa" id="previaPersonagem" hidden>
+          <canvas id="canvasPersonagemCustom" width="132" height="154" aria-label="Prévia do seu personagem"></canvas>
+          <div class="custom-previa-txt">
+            <b>Seu personagem</b>
+            <span id="detalheCustomPersonagem"></span>
+            <button class="botao mini" id="btnUsarCustomPersonagem" type="button">Usar este personagem</button>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="subtitulo">Cenário</h2>
+      <div class="grade-cenarios" id="gradeCenarios" role="radiogroup" aria-label="Cenário"></div>
+      <div class="upload-caixa">
+        <label class="botao mini fantasma" for="arquivoCenario">Enviar meu cenário</label>
+        <input type="file" id="arquivoCenario" accept="image/*" class="oculto-visual">
+        <div class="custom-previa" id="previaCenario" hidden>
+          <canvas id="canvasCenarioCustom" width="72" height="128" aria-label="Prévia do seu cenário"></canvas>
+          <div class="custom-previa-txt">
+            <b>Seu cenário</b>
+            <span id="detalheCustomCenario"></span>
+            <button class="botao mini" id="btnUsarCustomCenario" type="button">Usar este cenário</button>
+          </div>
+        </div>
+      </div>
+      <p class="erro" id="erro3" hidden></p>
+
+      <div class="passo-acoes">
+        <button class="botao fantasma" data-voltar="2" type="button">← Voltar</button>
+        <button class="botao" id="btnIr4" type="button">Ver a prévia →</button>
+      </div>
+    </section>
+
+    <!-- ========== ETAPA 4 ========== -->
+    <section class="etapa" data-etapa="4" aria-labelledby="titulo4" hidden>
+      <p class="olho">Etapa 4 de 4</p>
+      <h1 id="titulo4">Sua história pronta</h1>
+      <p class="apoio">Dê o play para conferir. Quando gostar, grave o vídeo: ele é montado em tempo real, aqui no seu aparelho.</p>
+
+      <div class="editor-grade">
+        <div class="palco-caixa">
+          <canvas id="palco" width="1080" height="1920" aria-label="Prévia do vídeo"></canvas>
+        </div>
+
+        <div class="controles">
+          <p class="cena-info" id="cenaInfo">Cena 1 de 1</p>
+          <div class="tempo-linha">
+            <button class="botao mini" id="btnTocar" type="button">▶ Tocar</button>
+            <input type="range" id="linhaTempo" min="0" max="1000" value="0" step="1" aria-label="Tempo do vídeo">
+            <span class="relogio" id="relogio">0:00 / 0:00</span>
+          </div>
+
+          <div class="exportar-caixa">
+            <button class="botao grande" id="btnExportar" type="button">Gravar vídeo</button>
+            <div class="barra-progresso" id="barraExport" hidden><i id="progressoExport"></i></div>
+            <p class="status" id="statusExport" aria-live="polite"></p>
+            <a class="botao secundario" id="baixarVideo" href="#" download="historia-anima-facil.mp4" hidden>Baixar vídeo</a>
+          </div>
+
+          <ul class="dicas">
+            <li>Deixe esta aba aberta enquanto grava: o vídeo é montado em tempo real.</li>
+            <li>Formato vertical 1080×1920, ideal para TikTok, Shorts e Reels.</li>
+            <li>Se o seu navegador não tiver MP4, ele grava em WebM — o CapCut converte em segundos.</li>
+          </ul>
+
+          <details class="resumo">
+            <summary>Ver as cenas e os tempos</summary>
+            <ol id="listaCenas" class="lista-cenas"></ol>
+          </details>
+        </div>
+      </div>
+
+      <div class="passo-acoes">
+        <button class="botao fantasma" data-voltar="3" type="button">← Voltar</button>
+        <button class="botao fantasma" id="btnRecomecar" type="button">Recomeçar</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-pe">Seus textos, áudios e desenhos ficam neste aparelho. Nada é enviado para servidor.</footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/scenes.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

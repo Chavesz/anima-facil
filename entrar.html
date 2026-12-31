@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar | Anima Fácil</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#12162b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312162b'/%3E%3Cpath d='M32 10l5.2 14.8L52 32l-14.8 5.2L32 54l-5.2-16.8L12 32l14.8-7.2z' fill='%23d9ad5c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/estilo.css">
+</head>
+<body class="corpo-simples">
+  <header class="simples-topo">
+    <div class="container">
+      <a class="marca" href="index.html" aria-label="Anima Fácil — início">
+        <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1b2140" stroke="#d9ad5c" stroke-opacity=".5"/><path d="M32 10l5.2 14.8L52 32l-14.8 5.2L32 54l-5.2-16.8L12 32l14.8-7.2z" fill="#d9ad5c"/></svg>
+        <span>Anima Fácil</span>
+      </a>
+      <a class="simples-voltar" href="index.html">← Voltar para o site</a>
+    </div>
+  </header>
+
+  <main class="simples-main">
+    <div class="simples-caixa">
+      <div class="cartao">
+        <p class="olho">Acesso ao Montador</p>
+        <h1>Entrar na sua área</h1>
+        <p class="apoio">Digite o e-mail da compra e o código de acesso que você recebeu. É por aqui que você abre o Montador e os seus materiais.</p>
+
+        <form id="formEntrar" novalidate>
+          <div class="campo-bloco">
+            <label for="email">E-mail</label>
+            <input class="campo-texto" type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="voce@email.com" required>
+          </div>
+          <div class="campo-bloco">
+            <label for="codigo">Código de acesso</label>
+            <input class="campo-texto" type="text" id="codigo" name="codigo" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AF-XXXX-XXXX" required>
+            <span class="campo-dica">Está no e-mail que chegou depois do pagamento.</span>
+          </div>
+          <button class="botao largo" type="submit" id="btnEntrar">Entrar</button>
+          <p class="mensagem erro" id="msgEntrar" role="alert" hidden></p>
+        </form>
+
+        <div class="links-ajuda">
+          <a href="index.html#preco">Ainda não tenho acesso</a>
+          <a href="checkout.html">Quero comprar o Montador</a>
+        </div>
+
+        <div class="link-demo">
+          <strong>Demonstração:</strong> use qualquer e-mail e o código <code>ANIMA-DEMO</code> para conhecer o Montador por dentro. Nesta versão de teste o pagamento é simulado.
+        </div>
+      </div>
+    </div>
+  </main>
+  <p class="simples-pe">Anima Fácil — seus textos, áudios e desenhos ficam neste aparelho.</p>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/entrar.js"></script>
+</body>
+</html>

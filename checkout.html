@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finalizar compra | Anima Fácil</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#12162b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312162b'/%3E%3Cpath d='M32 10l5.2 14.8L52 32l-14.8 5.2L32 54l-5.2-16.8L12 32l14.8-7.2z' fill='%23d9ad5c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/estilo.css">
+</head>
+<body class="corpo-simples">
+  <header class="simples-topo">
+    <div class="container">
+      <a class="marca" href="index.html" aria-label="Anima Fácil — início">
+        <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1b2140" stroke="#d9ad5c" stroke-opacity=".5"/><path d="M32 10l5.2 14.8L52 32l-14.8 5.2L32 54l-5.2-16.8L12 32l14.8-7.2z" fill="#d9ad5c"/></svg>
+        <span>Anima Fácil</span>
+      </a>
+      <a class="simples-voltar" href="index.html">← Voltar para o site</a>
+    </div>
+  </header>
+
+  <main class="simples-main">
+    <div class="simples-caixa larga">
+      <div class="cartao">
+        <span class="selo-prototipo">Checkout de demonstração</span>
+        <p class="olho">Falta pouco</p>
+        <h1>Garanta o seu acesso</h1>
+        <p class="apoio">Pagamento único, sem mensalidade. Depois de pagar, você recebe um código de acesso para entrar na sua área e usar o Montador.</p>
+
+        <div class="checkout-grade" id="gradeCheckout">
+          <form id="formCheckout" novalidate>
+            <label class="opcao-kit" for="addKit">
+              <input type="checkbox" id="addKit">
+              <span>
+                <b>Adicionar o Kit Historinha por +R$ 9,90</b>
+                <span>30 roteiros prontos, 100 ideias com virada e 100 legendas para copiar e colar.</span>
+              </span>
+            </label>
+
+            <div class="campo-bloco">
+              <label for="nome">Seu nome</label>
+              <input class="campo-texto" id="nome" name="nome" autocomplete="name" placeholder="Como você se chama" required>
+            </div>
+            <div class="campo-bloco">
+              <label for="emailCheckout">E-mail para receber o acesso</label>
+              <input class="campo-texto" type="email" id="emailCheckout" name="email" autocomplete="email" inputmode="email" placeholder="voce@email.com" required>
+            </div>
+
+            <fieldset class="sem-borda campo-bloco">
+              <legend class="rotulo-grupo">Forma de pagamento</legend>
+              <div class="pagamento-formas">
+                <label><input type="radio" name="pagamento" value="pix" checked><span>Pix</span></label>
+                <label><input type="radio" name="pagamento" value="cartao"><span>Cartão</span></label>
+              </div>
+            </fieldset>
+
+            <button class="botao grande largo" type="submit">Pagar R$ 19,90 e liberar acesso</button>
+            <p class="mensagem erro" id="msgCheckout" role="alert" hidden></p>
+            <p class="campo-dica">Ambiente de demonstração: nenhuma cobrança real é feita. Para vender de verdade, configure o link do seu checkout (GG Checkout, Kiwify, Hotmart...) em <code>assets/js/config.js</code>.</p>
+          </form>
+
+          <aside class="checkout-resumo" aria-label="Resumo da compra">
+            <h2>Resumo</h2>
+            <div class="linha-item">
+              <span>Montador de Historinha<small>Acesso vitalício · vídeos ilimitados</small></span>
+              <b>R$ 19,90</b>
+            </div>
+            <div class="linha-item" id="linhaKit" hidden>
+              <span>Kit Historinha<small>30 roteiros · 100 ideias · 100 legendas</small></span>
+              <b>R$ 9,90</b>
+            </div>
+            <div class="linha-total"><span>Total</span><b id="totalCheckout">R$ 19,90</b></div>
+            <p class="campo-dica">Pagamento único · garantia de 7 dias</p>
+          </aside>
+        </div>
+
+        <div id="sucessoCheckout" hidden>
+          <div class="codigo-caixa">
+            <span>Seu código de acesso</span>
+            <strong id="codigoGerado">AF-XXXX-XXXX</strong>
+          </div>
+          <p class="apoio">Guarde este código. Em produção ele também chega no e-mail informado. Para entrar agora, use o botão abaixo.</p>
+          <a class="botao grande largo" id="linkEntrarAgora" href="entrar.html">Entrar e abrir meu acesso</a>
+          <p class="mensagem ok" id="msgSucesso">Tudo certo! O acesso foi liberado neste navegador.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <p class="simples-pe">Anima Fácil — pagamento processado com segurança.</p>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/checkout.js"></script>
+</body>
+</html>

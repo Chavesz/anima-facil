@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minha área | Anima Fácil</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#12162b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312162b'/%3E%3Cpath d='M32 10l5.2 14.8L52 32l-14.8 5.2L32 54l-5.2-16.8L12 32l14.8-7.2z' fill='%23d9ad5c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/estilo.css">
+</head>
+<body class="corpo-simples">
+  <header class="simples-topo">
+    <div class="container">
+      <a class="marca" href="area.html" aria-label="Anima Fácil — minha área">
+        <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1b2140" stroke="#d9ad5c" stroke-opacity=".5"/><path d="M32 10l5.2 14.8L52 32l-14.8 5.2L32 54l-5.2-16.8L12 32l14.8-7.2z" fill="#d9ad5c"/></svg>
+        <span>Anima Fácil</span>
+      </a>
+      <div>
+        <a class="simples-voltar" href="montador.html">Abrir o Montador</a>
+        &nbsp;·&nbsp;
+        <button class="sair" id="btnSair" type="button">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="simples-main">
+    <div class="simples-caixa larga">
+      <div class="area-topo">
+        <div>
+          <p class="olho">Sua área</p>
+          <h1>Olá, <span id="nomeUsuario">criador</span>!</h1>
+          <p id="resumoPlano">Seu acesso está liberado.</p>
+        </div>
+        <a class="botao" href="montador.html">Abrir o Montador →</a>
+      </div>
+
+      <div class="area-grade">
+        <article class="area-card destaque">
+          <div class="area-icone" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="14" height="14" rx="3"/><path d="m16.5 10 5-3v10l-5-3z"/></svg>
+          </div>
+          <h2>Montador de Historinha</h2>
+          <p>Transforme texto + voz + desenhos em um vídeo vertical pronto para TikTok, Shorts e Reels. Tudo roda no seu aparelho: nenhum arquivo sai daqui e não existe limite de vídeos.</p>
+          <a class="botao" href="montador.html">Criar um vídeo agora →</a>
+        </article>
+
+        <article class="area-card">
+          <div class="area-icone" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8.5 8h7M8.5 12h5"/></svg>
+          </div>
+          <h2>Guia completo <span class="area-selo livre">Incluso</span></h2>
+          <p>O passo a passo da ideia ao vídeo postado: fórmula da história, como gravar a voz, como manter o personagem com a mesma cara e um plano de 7 dias.</p>
+          <a class="botao mini" href="materiais/guia-completo.pdf" target="_blank" rel="noopener">Abrir o guia em PDF</a>
+          <details>
+            <summary>Ver o que tem no guia</summary>
+            <ul>
+              <li>A fórmula da história, com exemplo completo</li>
+              <li>Um vídeo inteiro dividido em 14 cenas</li>
+              <li>Texto de estilo de voz para gravar ou gerar a narração</li>
+              <li>Passo a passo pelo celular e pelo computador</li>
+              <li>Movimento de câmera e ritmo de cada cena</li>
+              <li>Plano de 7 dias e o que olhar nos números</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="area-card" id="cardKit">
+          <div class="area-icone" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5 12 12l9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg>
+          </div>
+          <h2>Kit Historinha <span class="area-selo bloqueado" id="seloKit">Não incluso</span></h2>
+          <p>30 roteiros prontos, 100 ideias com virada e 100 legendas e títulos para copiar e colar.</p>
+          <div id="kitSim" hidden>
+            <p><strong>Está liberado no seu acesso.</strong> Os três materiais fazem parte do seu kit — use junto com o Montador para nunca ficar sem ideia.</p>
+            <p><a class="botao mini" href="materiais/kit-historinha.pdf" target="_blank" rel="noopener">Abrir o Kit Historinha em PDF</a></p>
+            <details>
+              <summary>Ver o que vem no kit</summary>
+              <ul>
+                <li><strong>30 roteiros prontos:</strong> fala, cenas e capa de cada história</li>
+                <li><strong>100 ideias com virada:</strong> a regra absurda e o final surpresa</li>
+                <li><strong>100 legendas e títulos:</strong> texto de capa, título, legenda e hashtags</li>
+              </ul>
+            </details>
+          </div>
+          <div id="kitNao" hidden>
+            <p>Você pode incluir o kit no seu acesso por mais R$ 9,90, pagando uma única vez.</p>
+            <a class="botao contorno-ouro mini" href="checkout.html?kit=1">Quero o Kit Historinha por R$ 9,90</a>
+          </div>
+        </article>
+
+        <article class="area-card">
+          <div class="area-icone" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4.5 6v6c0 4.6 3.2 7.6 7.5 9.5 4.3-1.9 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.3 2.3 4.2-4.4"/></svg>
+          </div>
+          <h2>Seus arquivos, seu aparelho</h2>
+          <p>O Montador não envia texto, voz nem imagens para nenhum servidor. O vídeo é montado dentro do navegador e baixado direto no seu aparelho.</p>
+          <a class="botao contorno-ouro mini" href="privacidade.html">Ler a política de privacidade</a>
+        </article>
+      </div>
+    </div>
+  </main>
+  <p class="simples-pe">Anima Fácil — bom trabalho e boas histórias!</p>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/area.js"></script>
+</body>
+</html>
