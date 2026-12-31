@@ -15,8 +15,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/estilo.css">
 </head>
-<body>
-  <header class="cabecalho">
+<body id="topo">
+  <header class="cabecalho" id="cabecalho">
     <div class="container">
       <a class="marca" href="index.html" aria-label="Anima Fácil — início">
         <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1b2140" stroke="#d9ad5c" stroke-opacity=".5"/><path d="M32 10l5.2 14.8L52 32l-14.8 5.2L32 54l-5.2-16.8L12 32l14.8-7.2z" fill="#d9ad5c"/></svg>
@@ -24,6 +24,7 @@
       </a>
       <nav class="nav" aria-label="Seções da página">
         <a href="#recursos">O que ele faz</a>
+        <a href="#elenco">Elenco</a>
         <a href="#como-funciona">Como funciona</a>
         <a href="#comparacao">Comparação</a>
         <a href="#preco">Preço</a>
@@ -40,7 +41,7 @@
     <!-- ================= HERO ================= -->
     <section class="hero" aria-labelledby="titulo-hero">
       <div class="container">
-        <div>
+        <div class="hero-texto-col">
           <p class="olho">Montador de historinha</p>
           <h1 class="hero-titulo" id="titulo-hero">Escreva a história. O programa monta o <em>vídeo</em>.</h1>
           <p class="hero-texto">Você digita, grava a voz e escolhe os desenhos. O Montador corta as cenas, põe a legenda palavra por palavra, anima o personagem e entrega um vídeo vertical pronto para TikTok, Shorts e Reels.</p>
@@ -62,6 +63,7 @@
             <span class="etiqueta-flutuante e3">vídeo vertical 9:16</span>
           </div>
           <div class="telefone">
+            <span class="telefone-pino" aria-hidden="true"></span>
             <canvas id="demo" width="540" height="960" role="img" aria-label="Prévia animada de uma historinha montada pelo Anima Fácil: um gato na cidade com a legenda destacando a palavra falada"></canvas>
           </div>
           <p class="hero-legenda">Prévia gerada pelo próprio Montador, aqui no seu navegador. Nesta demonstração o vídeo está sem voz.</p>
@@ -69,55 +71,93 @@
       </div>
     </section>
 
-    <!-- ================= RECURSOS ================= -->
+    <!-- ================= RECURSOS (lista indexada) ================= -->
     <section class="secao" id="recursos" aria-labelledby="titulo-recursos">
       <div class="container">
-        <div class="secao-cabeca">
-          <p class="olho">O que ele faz</p>
-          <h2 class="secao-titulo" id="titulo-recursos">A parte chata fica com o Montador.</h2>
-          <p class="secao-texto">Cortar, sincronizar, legendar, animar e exportar são as tarefas que mais tomam tempo. O Montador faz tudo sozinho, dentro do seu aparelho.</p>
-        </div>
+        <div class="split-editorial">
+          <div class="split-lado">
+            <p class="olho"><span class="indice" aria-hidden="true">01</span>O que ele faz</p>
+            <h2 class="secao-titulo" id="titulo-recursos">A parte chata fica com o Montador.</h2>
+            <p class="secao-texto">Cortar, sincronizar, legendar, animar e exportar são as tarefas que mais tomam tempo. O Montador faz tudo sozinho, dentro do seu aparelho.</p>
+            <a class="link-seta" href="#como-funciona">Ver os quatro passos
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
 
-        <div class="grade-recursos">
-          <article class="recurso">
-            <div class="recurso-icone" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M7 4v16M17 4v16M2.5 9h4.5M2.5 15h4.5M17 9h4.5M17 15h4.5"/></svg></div>
-            <h3>Corta a história em cenas</h3>
-            <p>Você escreve uma frase por linha. O Montador mede as pausas da sua voz e troca de cena na hora certa, sem você marcar tempo.</p>
-          </article>
-          <article class="recurso">
-            <div class="recurso-icone" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14M12 5v14M8 19h8"/><path d="M17 9l3 3-3 3"/></svg></div>
-            <h3>Legenda palavra por palavra</h3>
-            <p>A palavra que está sendo falada acende em amarelo, no ritmo da narração. Sem digitar legenda e sem aplicar template em outro programa.</p>
-          </article>
-          <article class="recurso">
-            <div class="recurso-icone" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/><circle cx="9" cy="9.5" r="1" fill="currentColor"/><circle cx="15" cy="9.5" r="1" fill="currentColor"/></svg></div>
-            <h3>Personagem vivo</h3>
-            <p>O boneco balança junto com a voz e a câmera passeia pelo cenário. Use os 6 personagens e 5 cenários inclusos ou mande os seus.</p>
-          </article>
-          <article class="recurso">
-            <div class="recurso-icone" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.2 8.2 20 20M8.2 15.8 20 4"/></svg></div>
-            <h3>Tira o fundo do desenho</h3>
-            <p>Envie o personagem em PNG com fundo branco ou verde. O recorte é feito na hora, dentro do navegador, sem passar por ferramenta nenhuma.</p>
-          </article>
-          <article class="recurso">
-            <div class="recurso-icone" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></div>
-            <h3>Abre no celular e no computador</h3>
-            <p>É só entrar e usar. Não instala nada, não precisa de computador potente e não tem programa para atualizar.</p>
-          </article>
-          <article class="recurso">
-            <div class="recurso-icone" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="14" height="14" rx="3"/><path d="m16.5 10 5-3v10l-5-3z"/></svg></div>
-            <h3>Grava em vídeo vertical</h3>
-            <p>O resultado sai em 9:16 (1080 × 1920), no formato de TikTok, Shorts e Reels. Quantos vídeos você quiser, sem pagar por vídeo.</p>
-          </article>
+          <ol class="lista-recursos">
+            <li class="recurso-item">
+              <span class="recurso-num" aria-hidden="true">01</span>
+              <div class="recurso-corpo">
+                <h3>Corta a história em cenas</h3>
+                <p>Você escreve uma frase por linha. O Montador mede as pausas da sua voz e troca de cena na hora certa, sem você marcar tempo.</p>
+              </div>
+              <span class="recurso-icone" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M7 4v16M17 4v16M2.5 9h4.5M2.5 15h4.5M17 9h4.5M17 15h4.5"/></svg></span>
+            </li>
+            <li class="recurso-item">
+              <span class="recurso-num" aria-hidden="true">02</span>
+              <div class="recurso-corpo">
+                <h3>Legenda palavra por palavra</h3>
+                <p>A palavra que está sendo falada acende em amarelo, no ritmo da narração. Sem digitar legenda e sem aplicar template em outro programa.</p>
+              </div>
+              <span class="recurso-icone" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14M12 5v14M8 19h8"/><path d="M17 9l3 3-3 3"/></svg></span>
+            </li>
+            <li class="recurso-item">
+              <span class="recurso-num" aria-hidden="true">03</span>
+              <div class="recurso-corpo">
+                <h3>Personagem vivo</h3>
+                <p>O boneco balança junto com a voz e a câmera passeia pelo cenário. Use os 6 personagens e 5 cenários inclusos ou mande os seus.</p>
+              </div>
+              <span class="recurso-icone" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/><circle cx="9" cy="9.5" r="1" fill="currentColor"/><circle cx="15" cy="9.5" r="1" fill="currentColor"/></svg></span>
+            </li>
+            <li class="recurso-item">
+              <span class="recurso-num" aria-hidden="true">04</span>
+              <div class="recurso-corpo">
+                <h3>Tira o fundo do desenho</h3>
+                <p>Envie o personagem em PNG com fundo branco ou verde. O recorte é feito na hora, dentro do navegador, sem passar por ferramenta nenhuma.</p>
+              </div>
+              <span class="recurso-icone" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.2 8.2 20 20M8.2 15.8 20 4"/></svg></span>
+            </li>
+            <li class="recurso-item">
+              <span class="recurso-num" aria-hidden="true">05</span>
+              <div class="recurso-corpo">
+                <h3>Abre no celular e no computador</h3>
+                <p>É só entrar e usar. Não instala nada, não precisa de computador potente e não tem programa para atualizar.</p>
+              </div>
+              <span class="recurso-icone" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></span>
+            </li>
+            <li class="recurso-item">
+              <span class="recurso-num" aria-hidden="true">06</span>
+              <div class="recurso-corpo">
+                <h3>Grava em vídeo vertical</h3>
+                <p>O resultado sai em 9:16 (1080 × 1920), no formato de TikTok, Shorts e Reels. Quantos vídeos você quiser, sem pagar por vídeo.</p>
+              </div>
+              <span class="recurso-icone" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="14" height="14" rx="3"/><path d="m16.5 10 5-3v10l-5-3z"/></svg></span>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <!-- ================= DUO ================= -->
-    <section class="secao secao-fundo" aria-labelledby="titulo-duo">
+    <!-- ================= ELENCO (vitrine ao vivo) ================= -->
+    <section class="secao secao-fundo" id="elenco" aria-labelledby="titulo-elenco">
       <div class="container">
         <div class="secao-cabeca">
-          <p class="olho">Divisão de trabalho</p>
+          <p class="olho"><span class="indice" aria-hidden="true">02</span>Quem aparece</p>
+          <h2 class="secao-titulo" id="titulo-elenco">Seis personagens e cinco cenários já inclusos.</h2>
+          <p class="secao-texto">Desenhados por código, sem banco de imagens: é só escolher na etapa 3. Também dá para enviar o seu personagem e o seu cenário.</p>
+        </div>
+
+        <div class="elenco-personagens" id="elencoPersonagens" aria-label="Personagens inclusos no Montador"></div>
+        <div class="elenco-cenarios" id="elencoCenarios" aria-label="Cenários inclusos no Montador"></div>
+        <p class="nota-elenco">Quer os seus? No Montador você envia o seu personagem (PNG com fundo branco ou verde, recortado na hora) e a sua imagem de cenário.</p>
+      </div>
+    </section>
+
+    <!-- ================= DUO ================= -->
+    <section class="secao" aria-labelledby="titulo-duo">
+      <div class="container">
+        <div class="secao-cabeca">
+          <p class="olho"><span class="indice" aria-hidden="true">03</span>Divisão de trabalho</p>
           <h2 class="secao-titulo" id="titulo-duo">Você cuida da história. O Montador cuida do resto.</h2>
         </div>
         <div class="duo">
@@ -148,28 +188,28 @@
     <section class="secao secao-papel" id="como-funciona" aria-labelledby="titulo-como">
       <div class="container">
         <div class="secao-cabeca">
-          <p class="olho">Como funciona</p>
+          <p class="olho"><span class="indice" aria-hidden="true">04</span>Como funciona</p>
           <h2 class="secao-titulo" id="titulo-como">Quatro passos. Nenhum programa para instalar.</h2>
           <p class="secao-texto">Do texto ao vídeo em poucos minutos. O primeiro vídeo costuma ser o mais demorado — do segundo em diante você já pega o jeito.</p>
         </div>
         <div class="passos-grade">
           <article class="passo-cartao">
-            <span class="passo-num" aria-hidden="true">1</span>
+            <span class="passo-num" aria-hidden="true">01</span>
             <h3>Escreva a história</h3>
             <p>Uma frase por linha. Cada linha vira uma cena, do jeito que você escreveu.</p>
           </article>
           <article class="passo-cartao">
-            <span class="passo-num" aria-hidden="true">2</span>
+            <span class="passo-num" aria-hidden="true">02</span>
             <h3>Coloque a voz</h3>
             <p>Grave pelo microfone do celular ou do computador, ou envie um áudio que você já tenha.</p>
           </article>
           <article class="passo-cartao">
-            <span class="passo-num" aria-hidden="true">3</span>
+            <span class="passo-num" aria-hidden="true">03</span>
             <h3>Escolha quem aparece</h3>
             <p>Selecione um personagem e um cenário. Também dá para enviar os seus próprios desenhos.</p>
           </article>
           <article class="passo-cartao">
-            <span class="passo-num" aria-hidden="true">4</span>
+            <span class="passo-num" aria-hidden="true">04</span>
             <h3>Grave o vídeo</h3>
             <p>Confira a prévia e clique em gravar. O vídeo é montado em tempo real, no seu aparelho.</p>
           </article>
@@ -181,47 +221,42 @@
     <section class="secao" id="comparacao" aria-labelledby="titulo-comparacao">
       <div class="container">
         <div class="secao-cabeca">
-          <p class="olho">Montador ou programar com IA?</p>
+          <p class="olho"><span class="indice" aria-hidden="true">05</span>Montador ou programar com IA?</p>
           <h2 class="secao-titulo" id="titulo-comparacao">Duas formas de fazer historinha animada.</h2>
           <p class="secao-texto">Programar com IA dá um controle enorme, mas cobra assinatura mensal e pede paciência para testar e corrigir. O Montador é o caminho curto para quem só quer publicar.</p>
         </div>
-        <div class="tabela-rolagem">
-          <table class="tabela-comparacao">
-            <thead>
-              <tr>
-                <th scope="col"><span class="visualmente-oculto">Item</span></th>
-                <th scope="col">Programar com IA (Claude Code)</th>
-                <th scope="col" class="col-ouro">Montador <span class="selo-coluna">Anima Fácil</span></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Quanto custa</th>
-                <td>Assinatura a partir de US$ 20 por mês, fora imposto</td>
-                <td class="col-ouro">R$ 19,90 uma vez só. Uso vitalício</td>
-              </tr>
-              <tr>
-                <th scope="row">Onde funciona</th>
-                <td>Você instala no computador e programa</td>
-                <td class="col-ouro">Abre no navegador, no celular ou no computador</td>
-              </tr>
-              <tr>
-                <th scope="row">Como você usa</th>
-                <td>Pede em texto, testa, corrige, pede de novo</td>
-                <td class="col-ouro">Escreve, escolhe nas opções e clica em gravar</td>
-              </tr>
-              <tr>
-                <th scope="row">O personagem</th>
-                <td>Pode andar, gesticular e até mexer a boca — com mais código</td>
-                <td class="col-ouro">Balança com a voz; a câmera se move e as cenas trocam</td>
-              </tr>
-              <tr>
-                <th scope="row">Precisa saber programar</th>
-                <td>Sim (ou aprender no caminho)</td>
-                <td class="col-ouro">Não. Só escrever a história</td>
-              </tr>
-            </tbody>
-          </table>
+
+        <div class="comparar" role="table" aria-label="Comparação entre programar com IA e o Montador">
+          <div class="comparar-cab" role="row">
+            <div class="comparar-vazio" role="columnheader"></div>
+            <div role="columnheader">Programar com IA <span>(Claude Code)</span></div>
+            <div role="columnheader" class="destaque">Montador <span class="selo-coluna">Anima Fácil</span></div>
+          </div>
+          <div class="comparar-linha" role="row">
+            <div class="comparar-item" role="rowheader">Quanto custa</div>
+            <div class="comparar-cel" role="cell" data-rotulo="Programar com IA">Assinatura a partir de US$ 20 por mês, fora imposto</div>
+            <div class="comparar-cel destaque" role="cell" data-rotulo="Montador">R$ 19,90 uma vez só. Uso vitalício</div>
+          </div>
+          <div class="comparar-linha" role="row">
+            <div class="comparar-item" role="rowheader">Onde funciona</div>
+            <div class="comparar-cel" role="cell" data-rotulo="Programar com IA">Você instala no computador e programa</div>
+            <div class="comparar-cel destaque" role="cell" data-rotulo="Montador">Abre no navegador, no celular ou no computador</div>
+          </div>
+          <div class="comparar-linha" role="row">
+            <div class="comparar-item" role="rowheader">Como você usa</div>
+            <div class="comparar-cel" role="cell" data-rotulo="Programar com IA">Pede em texto, testa, corrige, pede de novo</div>
+            <div class="comparar-cel destaque" role="cell" data-rotulo="Montador">Escreve, escolhe nas opções e clica em gravar</div>
+          </div>
+          <div class="comparar-linha" role="row">
+            <div class="comparar-item" role="rowheader">O personagem</div>
+            <div class="comparar-cel" role="cell" data-rotulo="Programar com IA">Pode andar, gesticular e até mexer a boca — com mais código</div>
+            <div class="comparar-cel destaque" role="cell" data-rotulo="Montador">Balança com a voz; a câmera se move e as cenas trocam</div>
+          </div>
+          <div class="comparar-linha" role="row">
+            <div class="comparar-item" role="rowheader">Precisa saber programar</div>
+            <div class="comparar-cel" role="cell" data-rotulo="Programar com IA">Sim (ou aprender no caminho)</div>
+            <div class="comparar-cel destaque" role="cell" data-rotulo="Montador">Não. Só escrever a história</div>
+          </div>
         </div>
         <p class="nota-tabela">Preço de assinatura do Claude Code consultado em dezembro de 2026. O Montador não usa Claude nem outra IA paga para montar os vídeos: tudo roda no navegador.</p>
       </div>
@@ -231,7 +266,7 @@
     <section class="secao secao-fundo" id="preco" aria-labelledby="titulo-preco">
       <div class="container">
         <div class="secao-cabeca">
-          <p class="olho">Preço</p>
+          <p class="olho"><span class="indice" aria-hidden="true">06</span>Preço</p>
           <h2 class="secao-titulo" id="titulo-preco">Pague uma vez. Use para sempre.</h2>
         </div>
         <div class="preco-grade">
@@ -248,7 +283,10 @@
               <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Funciona no celular e no computador</span></li>
             </ul>
             <a class="botao grande largo" href="checkout.html" data-checkout>Quero o Montador por R$ 19,90</a>
-            <p class="preco-seguro">Pix ou cartão · 7 dias para pedir o dinheiro de volta</p>
+            <div class="garantia">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 6v6c0 4.6 3.2 7.6 7.5 9.5 4.3-1.9 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.3 2.3 4.2-4.4"/></svg>
+              <p><strong>7 dias de garantia.</strong> Se não fizer sentido para você, é só pedir o dinheiro de volta.</p>
+            </div>
           </div>
 
           <div class="preco-lado">
@@ -256,6 +294,12 @@
             <h2>Um pagamento. Vídeos para sempre.</h2>
             <p>O Montador roda no seu próprio aparelho: nada de assinatura, nada de crédito por vídeo e nada de instalar programa. Você paga uma vez e usa quantas vezes quiser.</p>
             <p>Não precisa saber editar nem programar. Se você consegue escrever mensagens no WhatsApp, consegue montar sua primeira história hoje.</p>
+
+            <ul class="custo-lista">
+              <li><span>Programar com IA</span><b>US$ 20/mês <em>(≈ R$ 110 todo mês)</em></b></li>
+              <li class="bom"><span>Montador Anima Fácil</span><b>R$ 19,90 <em>uma vez só</em></b></li>
+            </ul>
+
             <div class="kit-caixa">
               <b>Quer ajuda com as ideias?</b>
               <p>No checkout dá para incluir o <strong>Kit Historinha</strong> por +R$ 9,90: 30 roteiros prontos, 100 ideias com virada e 100 legendas para copiar e colar.</p>
@@ -269,8 +313,9 @@
     <section class="secao" id="duvidas" aria-labelledby="titulo-duvidas">
       <div class="container">
         <div class="secao-cabeca centralizado">
-          <p class="olho">Dúvidas frequentes</p>
+          <p class="olho"><span class="indice" aria-hidden="true">07</span>Dúvidas frequentes</p>
           <h2 class="secao-titulo" id="titulo-duvidas">Antes de comprar.</h2>
+          <p class="secao-texto">Se ficar alguma dúvida que não está aqui, pergunte nos comentários do perfil — a gente responde.</p>
         </div>
         <div class="faq">
           <details>
@@ -312,6 +357,7 @@
         <h2 id="titulo-final">Escreva a primeira frase agora.</h2>
         <p>Pague uma vez, receba o acesso na hora e comece a publicar hoje mesmo.</p>
         <a class="botao grande" href="checkout.html" data-checkout>Quero o Montador por R$ 19,90</a>
+        <p class="cta-nota">Pagamento único de R$ 19,90 · Pix ou cartão · garantia de 7 dias</p>
       </div>
     </section>
   </main>

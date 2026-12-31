@@ -1,4 +1,4 @@
-/* Anima Fácil — página de vendas: links de checkout + prévia animada ao vivo */
+/* Anima Fácil — página de vendas: links de checkout, elenco ao vivo, cabeçalho fixo, revelações e prévia animada */
 (function () {
   "use strict";
   var CFG = window.AF_CONFIG || {};
@@ -7,10 +7,87 @@
   if (CFG.checkoutUrl) {
     Array.prototype.forEach.call(document.querySelectorAll("[data-checkout]"), function (a) {
       a.href = CFG.checkoutUrl;
-      a.removeAttribute("target");
     });
   }
 
+  // ---------- elenco: desenha os personagens e cenários reais do Montador ----------
+  (function montarElenco() {
+    var SC = window.AF_SCENES;
+    if (!SC) return;
+    var boxP = document.getElementById("elencoPersonagens");
+    var boxC = document.getElementById("elencoCenarios");
+    if (boxP) {
+      Object.keys(SC.personagens).forEach(function (id) {
+        var def = SC.personagens[id];
+        var fig = document.createElement("figure");
+        fig.className = "elenco-pers";
+        var medalhao = document.createElement("div");
+        medalhao.className = "medalhao";
+        var cv = document.createElement("canvas");
+        cv.width = 150; cv.height = 175;
+        cv.setAttribute("aria-hidden", "true");
+        var ctx = cv.getContext("2d");
+        ctx.save(); ctx.scale(0.25, 0.25);
+        SC.personagens[id].desenhar(ctx);
+        ctx.restore();
+        medalhao.appendChild(cv);
+        var cap = document.createElement("figcaption");
+        var b = document.createElement("b"); b.textContent = def.nome;
+        var s = document.createElement("span"); s.textContent = def.tipo;
+        cap.appendChild(b); cap.appendChild(s);
+        fig.appendChild(medalhao); fig.appendChild(cap);
+        boxP.appendChild(fig);
+      });
+    }
+    if (boxC) {
+      Object.keys(SC.cenarios).forEach(function (id) {
+        var def = SC.cenarios[id];
+        var fig = document.createElement("figure");
+        fig.className = "elenco-cena";
+        var cv = document.createElement("canvas");
+        cv.width = 216; cv.height = 384;
+        cv.setAttribute("aria-hidden", "true");
+        var ctx = cv.getContext("2d");
+        ctx.save(); ctx.scale(0.2, 0.2);
+        SC.cenarios[id].desenhar(ctx, 1080, 1920);
+        ctx.restore();
+        var cap = document.createElement("figcaption");
+        cap.textContent = def.nome;
+        fig.appendChild(cv); fig.appendChild(cap);
+        boxC.appendChild(fig);
+      });
+    }
+  })();
+
+  // ---------- cabeçalho fixo com fundo ao rolar ----------
+  var cabecalho = document.getElementById("cabecalho");
+  if (cabecalho) {
+    var aoRolar = function () { cabecalho.classList.toggle("fixo", window.scrollY > 24); };
+    aoRolar();
+    window.addEventListener("scroll", aoRolar, { passive: true });
+  }
+
+  // ---------- revelação suave das seções ao rolar ----------
+  var reduzirMov = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduzirMov && "IntersectionObserver" in window) {
+    var alvos = document.querySelectorAll(
+      ".secao-cabeca, .split-lado, .lista-recursos, .elenco-personagens, .elenco-cenarios, .nota-elenco, .painel, .passos-grade, .comparar, .nota-tabela, .preco-cartao, .preco-lado, .faq, .cta-final .container"
+    );
+    var observador = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add("visivel");
+          observador.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.02, rootMargin: "0px 0px -36px 0px" });
+    Array.prototype.forEach.call(alvos, function (el) {
+      el.classList.add("revelar");
+      observador.observe(el);
+    });
+  }
+
+  // ---------- prévia animada do hero (motor real do Montador) ----------
   var canvas = document.getElementById("demo");
   if (!canvas || !window.AF || !window.AF_SCENES) return;
   var AF = window.AF;
@@ -53,7 +130,7 @@
     altura: 960
   });
 
-  var reduzir = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduzir = reduzirMov;
   var rodando = false, tempo = 0, ultimo = 0, comecou = false;
 
   function desenhar(tt) { AF.desenharQuadro(ctx, tt, plano); }
@@ -92,7 +169,7 @@
   }
 
   if (document.fonts && document.fonts.load) {
-    document.fonts.load('800 82px "Plus Jakarta Sans"').then(comecar).catch(comecar);
+    document.fonts.load('800 41px "Plus Jakarta Sans"').then(comecar).catch(comecar);
     setTimeout(comecar, 1800);
   } else {
     comecar();
